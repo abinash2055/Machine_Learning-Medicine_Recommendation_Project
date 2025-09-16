@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About the Developer - Health Center</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9"
+      crossorigin="anonymous"
+    />
+
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-papq4YxY4u2jV1Nfb6I7mIoxHOK8DyvY1i7c6FhS0YFJ2eKfUddZ8+3+lLZ8yb6d2sVjvL0DpF3X6WxE2pY2Rg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Custom CSS -->
+    <style>
+      /* ===== Global Styles ===== */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f0f9f9 0%, #e0f7fa 100%);
+        color: #333;
+        line-height: 1.7;
+        margin: 0;
+        padding: 0;
+        scroll-behavior: smooth;
+      }
+
+      /* ===== Navbar ===== */
+      .navbar {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+      }
+      .navbar-brand {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .navbar-nav .nav-link {
+        transition: color 0.2s ease-in-out, transform 0.2s ease;
+      }
+      .navbar-nav .nav-link:hover {
+        color: #00b894;
+        transform: translateY(-2px);
+      }
+
+      /* ===== Logo ===== */
+      .logo {
+        width: 50px;
+        height: 50px;
+        margin-top: 0;
+        margin-left: 2px;
+      }
+      .myimg {
+        width: 50px;
+        height: 50px;
+        border: 2px solid black;
+        border-radius: 50%;
+        object-fit: cover;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .myimg:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      /* ===== Hero Section ===== */
+      .hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+          url('{{ url_for("static", filename="banner.jpg") }}') center/cover
+            no-repeat;
+        color: #fff;
+        padding: 6rem 1rem;
+        text-align: center;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+      }
+      .hero p {
+        font-size: 1.2rem;
+        margin-top: 1rem;
+      }
+
+      /* ===== Developer Section Container ===== */
+      .container {
+        background: #fff;
+        padding: 3rem 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        margin-top: 2rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .container:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+      }
+
+      /* ===== Section Headers ===== */
+      h5 {
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        font-weight: 700;
+        color: #0d6efd;
+        border-left: 5px solid #0d6efd;
+        padding-left: 12px;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+      h5::after {
+        content: "";
+        display: block;
+        width: 70px;
+        height: 4px;
+        background: #0d6efd;
+        margin-top: 5px;
+        border-radius: 2px;
+      }
+
+      /* ===== Developer Title ===== */
+      .developer-title {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #00b894;
+        text-align: center;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 2rem;
+        position: relative;
+      }
+      .developer-title::after {
+        content: "";
+        display: block;
+        width: 100px;
+        height: 4px;
+        background-color: #00b894;
+        margin: 8px auto 0 auto;
+        border-radius: 2px;
+      }
+
+      /* ===== Paragraphs ===== */
+      p {
+        margin-bottom: 1.5rem;
+        color: #555;
+        font-size: 1rem;
+      }
+
+      /* ===== Section Icons ===== */
+      .section-icon {
+        color: #00b894;
+        margin-right: 12px;
+        transition: transform 0.3s ease, color 0.3s ease;
+      }
+      h5:hover .section-icon {
+        color: #0d6efd;
+        transform: scale(1.3);
+      }
+
+      /* ===== Contact/Extra Info Cards ===== */
+      .card {
+        background: #f0f9f9;
+        padding: 1.5rem;
+        border-radius: 15px;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      .card i {
+        font-size: 1.6rem;
+        color: #00b894;
+        margin-right: 15px;
+      }
+
+      /* ===== Footer ===== */
+      footer {
+        background: #222;
+        color: #adb5bd;
+        text-align: center;
+        padding: 1.5rem 0;
+        margin-top: 3rem;
+        font-size: 0.9rem;
+      }
+
+      /* ===== Smooth Section Transition ===== */
+      section {
+        scroll-margin-top: 80px; /* for navbar offset */
+      }
+
+      /* ===== Responsive ===== */
+      @media (max-width: 576px) {
+        .container {
+          padding: 2rem 1.5rem;
+        }
+        .navbar-brand {
+          font-size: 1.1rem;
+        }
+        .myimg {
+          width: 40px;
+          height: 40px;
+        }
+        h5 {
+          font-size: 1rem;
+        }
+        .developer-title {
+          font-size: 1.3rem;
+        }
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+        .hero p {
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+      <div class="container-fluid">
+        <div class="logo me-2">
+          <img
+            class="myimg"
+            src="{{ url_for('static', filename='img.png') }}"
+            alt="Logo"
+          />
+        </div>
+        <a class="navbar-brand fw-bold" href="/">Health Center</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="/">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/contact">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/developer">Developer</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="/blog">Blog</a></li>
+          </ul>
+          <form class="d-flex" role="search">
+            <input
+              class="form-control me-2"
+              type="search"
+              placeholder="Search"
+              aria-label="Search"
+            />
+            <button class="btn btn-outline-success" type="submit">
+              Search
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+    <!-- Main Content -->
+    <div class="container text-center">
+      <h6 class="developer-title">
+        About Abinash Nath Pandey: Your AI & ML Engineer
+      </h6>
+
+      <h5>Meet the Developer</h5>
+      <p>
+        Hello, I'm Junaid Khan, your AI and Machine Learning Engineer with over
+        5 years of experience in the field. I am passionate about harnessing the
+        power of technology to make a positive impact on people's lives. Allow
+        me to share a bit about my journey in the world of artificial
+        intelligence and machine learning.
+      </p>
+
+      <h5><i class="fas fa-brain section-icon"></i>My Expertise</h5>
+      <p>
+        With a strong academic background in computer science and a deep
+        fascination for AI and ML, I embarked on a journey that has taken me
+        across the globe, working on diverse and innovative projects. Over the
+        years, I've had the privilege of collaborating on international projects
+        that have pushed the boundaries of what's possible in AI and ML.
+      </p>
+
+      <h5>
+        <i class="fas fa-medal section-icon"></i>A Commitment to Excellence
+      </h5>
+      <p>
+        My work is driven by a commitment to excellence and a belief that
+        technology should be accessible and beneficial to everyone. Whether it's
+        developing predictive models, creating intelligent algorithms, or
+        designing user-friendly interfaces, I strive for solutions that are both
+        cutting-edge and user-centric.
+      </p>
+
+      <h5><i class="fas fa-heart section-icon"></i>Passion for Health Tech</h5>
+      <p>
+        The development of [Your Website Name] represents a convergence of my
+        passion for AI and my dedication to improving healthcare accessibility.
+        I believe that AI has the potential to transform the way we approach
+        healthcare, making it more personalized and informative. This platform
+        is a testament to that vision.
+      </p>
+
+      <h5><i class="fas fa-rocket section-icon"></i>Join Me on this Journey</h5>
+      <p>
+        I invite you to explore [Your Website Name] and experience firsthand the
+        fusion of AI and healthcare. Together, we can empower individuals with
+        knowledge, promote well-being, and contribute to a brighter and
+        healthier future.
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <footer>&copy; 2025 Health Center. All Rights Reserved.</footer>
+
+    <!-- Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

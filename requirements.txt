@@ -1,0 +1,10 @@
+flask
+scikit-learn
+numpy 
+pandas
+pickle
+
+
+
+Time :: 2:24:40
+
